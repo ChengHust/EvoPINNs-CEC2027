@@ -1,0 +1,10 @@
+/vendor/
+/Problems/reference_data/KdV.mat
+/Problems/reference_data/IRK_weights/
+/Results/
+/runs/
+*.asv
+*.log
+*.mat
+__pycache__/
+.DS_Store

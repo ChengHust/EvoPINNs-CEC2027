@@ -1,0 +1,191 @@
+{
+  "version": "preview-0.1",
+  "maxFE": 100000,
+  "runs": 20,
+  "N": 100,
+  "maxReturned": 100,
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Poisson equation, 1D",
+      "D": 5251,
+      "M": 2,
+      "objectives": [
+        "pde",
+        "bc"
+      ],
+      "hvInput": [
+        50,
+        4
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Multiscale Poisson equation, 1D",
+      "D": 20901,
+      "M": 2,
+      "objectives": [
+        "pde",
+        "bc"
+      ],
+      "hvInput": [
+        3200000.0,
+        2.6
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Heat equation, 1D",
+      "D": 921,
+      "M": 3,
+      "objectives": [
+        "pde",
+        "bc",
+        "ic"
+      ],
+      "hvInput": [
+        7.5,
+        1,
+        0.65
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Burgers equation, 1D",
+      "D": 921,
+      "M": 3,
+      "objectives": [
+        "pde",
+        "bc",
+        "ic"
+      ],
+      "hvInput": [
+        4.1,
+        0.8,
+        0.65
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Allen\u2013Cahn equation, 1D",
+      "D": 921,
+      "M": 3,
+      "objectives": [
+        "pde",
+        "bc",
+        "ic"
+      ],
+      "hvInput": [
+        125,
+        1.05,
+        0.85
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Wave equation, 1D",
+      "D": 21201,
+      "M": 3,
+      "objectives": [
+        "pde",
+        "bc",
+        "ic"
+      ],
+      "hvInput": [
+        120000000.0,
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Helmholtz equation, 2D",
+      "D": 45901,
+      "M": 2,
+      "objectives": [
+        "pde",
+        "bc"
+      ],
+      "hvInput": [
+        6300,
+        0.016
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Nonlinear Schr\u00f6dinger equation, 1D",
+      "D": 30802,
+      "M": 3,
+      "objectives": [
+        "ic",
+        "periodic_bc",
+        "pde"
+      ],
+      "hvInput": [
+        0.45,
+        0.18,
+        17
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Discrete-time KdV equation, 1D",
+      "D": 10300,
+      "M": 2,
+      "objectives": [
+        "data_t0",
+        "data_t1"
+      ],
+      "hvInput": [
+        0.5,
+        0.51
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Kovasznay flow, 2D",
+      "D": 7953,
+      "M": 3,
+      "objectives": [
+        "momentum",
+        "continuity",
+        "boundary_data"
+      ],
+      "hvInput": [
+        2,
+        0.6,
+        1.2
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Euler\u2013Bernoulli beam, 1D",
+      "D": 901,
+      "M": 3,
+      "objectives": [
+        "pde",
+        "clamped_bc",
+        "free_bc"
+      ],
+      "hvInput": [
+        1.1,
+        65,
+        0.25
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Linear elasticity, 2D",
+      "D": 5245,
+      "M": 2,
+      "objectives": [
+        "equilibrium",
+        "constitutive"
+      ],
+      "hvInput": [
+        1050,
+        16
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "release": "kdv-irk50-preview-1",
+  "stageCount": 50,
+  "timeIndices": [41, 161],
+  "observedSpatialExtent": [-1, 0.99609375],
+  "solutionShape": [512, 201],
+  "solutionProjection": "real",
+  "imaginaryTolerance": 1e-12,
+  "tableauTolerance": 1e-12,
+  "coefficientCount": 2600,
+  "dataset": {
+    "path": "KdV.mat",
+    "bytes": 788239,
+    "sha256": "7c04e89a0c65692105dbe7fc8ba52cb90ce01a64e47e995a5736fbf1c06be220"
+  },
+  "coefficients": {
+    "path": "IRK_weights/Butcher_IRK50.txt",
+    "bytes": 68225,
+    "sha256": "98bbefef700f4fc899c5545c8a59480684582030a0c346a6531c1d156fbebf6b"
+  }
+}
