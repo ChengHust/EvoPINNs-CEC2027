@@ -1,18 +1,16 @@
-# EvoPINNs · CEC 2027 proposal
+# EvoPINNs · IEEE CEC 2027 Competition
 
 **Evolutionary Large-Scale Multi-Objective Optimization for PINN Training**
 
-Can a search algorithm train a physics-informed neural network using only loss values? This MATLAB benchmark offers 12 fixed tasks with 901–45,901 real variables and two or three objectives.
+Can an optimizer train a physics-informed neural network using loss values alone? This practice release provides 12 MATLAB tasks with 901 to 45,901 variables and two or three objectives.
 
-**Practice preview 0.1 · Entries are closed.** The proposed competition is awaiting confirmation. The evaluation budget and hypervolume reference points are under calibration. Preview results do not count towards a competition ranking. Please wait for the final protocol before committing to full runs.
+**Accepted for IEEE CEC 2027 · Practice preview 0.2-rc2 · Entries are not open.** The budget is now 300,000 evaluations per run, A6 uses (120000000, 0.5, 0.75), and checkpoint MAT records replace routine CSV uploads. Use a fresh directory. Do not mix versions or submit preview results as official entries.
 
-[Competition page](https://www.chenghehust.com/events/cec2027-evopinns/) · [Rules](Competition_Rules.md) · [Printable rules](Competition_Rules.pdf) · [CSV format](Submission/README.md) · [IEEE CEC 2027](https://ieeecec.org/2027)
+[Competition page](https://www.chenghehust.com/events/cec2027-evopinns/) · [Rules](Competition_Rules.md) · [PDF](Competition_Rules.pdf) · [Submission and verification](Submission/README.md)
 
-## Start with a local check
+## 1. Install once and check
 
-Use Python 3.9+ (standard library) and MATLAB with the JVM and Statistics and Machine Learning Toolbox. Tested on Windows with MATLAB R2025b. The evaluator uses R2022a-format P-code. Compatibility with other releases has not been established.
-
-Clone or unpack this repository in a writable folder. From that folder run
+Unpack the repository in a writable directory. Use Python 3.9+ (standard library) and MATLAB with the JVM and Statistics and Machine Learning Toolbox. The reference environment is Windows with MATLAB R2025b. The evaluator uses R2022a-format P-code. Open a terminal in the repository root:
 
 ```sh
 python install_dependencies.py
@@ -20,27 +18,49 @@ python install_dependencies.py --verify
 matlab -singleCompThread
 ```
 
-In a fresh MATLAB session, with this folder as the current directory, run
+In MATLAB, keep the repository root as the working directory:
 
 ```matlab
 setup_evopinns;
-check_preview;
+check_checkpoints;   % Synthetic data only
 ```
 
-This opens all 12 tasks and checks the counters, scoring and CSV replay using three A11 evaluations. It does not launch an optimization run. If setup reports a path conflict, start a clean session without another PlatEMO installation on the path.
+Optional: `check_preview` performs three real A11 evaluations to check the original evaluator and audit CSV replay. Neither check launches a competition run.
 
-## Try one run
+## 2. Run one task or your full method
 
-The following example spends the **full provisional 100,000 evaluations** on A3, run 1. Use it only when ready. A run can take hours on the larger tasks.
+One **full-budget** example (A3, run 1). This is not a quick check:
 
 ```matlab
 [file,hv] = run_competition(@NSGAII,3,1);
-[verifiedHV,status] = check_run(file,3,1);
 ```
 
-Results go to `Results/NSGAII/A03_R01.csv`. Pick a fresh folder for a repeat. The fourth argument is an optional output folder. To implement another method, start with [ExampleSearch](Algorithms/ExampleSearch.m), a simple random search with a bounded archive. NSGA-II is installed from the pinned PlatEMO source. Each algorithm must use only `Problem.Evaluation(X)` for loss queries and keep the final population at 100 rows or fewer.
+For a custom method, place your standard PlatEMO class in `Entries/MyAlgorithm/MyAlgorithm.m` with its helper .m files in that same folder. Use a dedicated folder: all its top-level .m files go in the ZIP. Include a short `Description.pdf` there describing the method, parameter settings and dependencies. A practice ZIP can be checked without the PDF. Do not include private files or external data.
 
-For a complete local rehearsal, use `report = score_submission(folder)` on one method's 240 CSVs. Inspect `report.status` alongside `report.HV`. Replay checks the objective values of each submitted decision vector. Budget compliance also requires the algorithm and a reproducible run record.
+- Follow [ExampleSearch](Algorithms/ExampleSearch.m). Use Problem.Initialization and Problem.Evaluation, and call Algorithm.NotTerminated as in PlatEMO. Trim the last batch to `Problem.maxFE - Problem.FE`. Return 1–100 previously evaluated pairs. No custom logger or exporter is needed.
+- For one custom run, use `addpath('Entries/MyAlgorithm'); run_competition(@MyAlgorithm,3,1);`.
+- To run **all 12 tasks × 20 trials = 72 million evaluations** and package the results, use the command below. It runs serially. Do not start a second copy on the same files.
+
+```matlab
+archive = ExperimentRun(@MyAlgorithm);
+report = CheckSubmission(archive);
+disp(report.status)
+```
+
+The runner fixes N=100 and the trial seed. It records the first 100 queries and every 15,000 queries through 300,000. Repeat the same command after an interruption: completed records with local archives are checked and skipped; unfinished runs restart at FE 0. These are audit checkpoints, not solver snapshots. Never mix source revisions or settings. Move the old method folder under Results out of the way before changing a method.
+
+## 3. Prepare the submission
+
+| Path under Results/MyAlgorithm | Purpose |
+|---|---|
+| `MyAlgorithm.zip` | One package to submit when entries open: algorithm source, description if supplied, and 240 compact records. |
+| `Submission/` | Automatically generated numeric MAT files, one per run. |
+| `LocalArchive/` | Keep private for audits. Contains full-precision final decision vectors and local progress. |
+| `Audit/` | Created only on request. Not part of the ZIP. |
+
+Rebuild the package without training using `archive = export_submission('MyAlgorithm');`. An example method provided by the platform produces a practice-only results ZIP. Never submit the entire Results folder. See [format and audit instructions](Submission/README.md) for checking a ZIP and answering a replay request.
+
+**No official uploads yet.** The [competition page](https://www.chenghehust.com/events/cec2027-evopinns/#submission) will announce the final rules and submission channel. The checkpoint review is preliminary; organizers may independently verify the original solutions and rerun the method.
 
 ## Dependencies and provenance
 

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please identify the exact preview commit and cite PlatEMO when reporting results."
 title: "EvoPINNs: Evolutionary Large-Scale Multi-Objective Optimization for PINN Training"
 type: software
-version: "preview-0.1"
+version: "preview-0.2-rc2"
 authors:
   - name: "EvoPINNs competition organizers"
 repository-code: "https://github.com/ChengHust/EvoPINNs-CEC2027"

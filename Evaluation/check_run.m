@@ -1,4 +1,4 @@
-function [hv,reason]=check_run(file,id,trial)
+function [hv,reason]=check_run(file,id,trial,record)
 % Replay a numeric CSV on a clean evaluator. Do not execute participant code.
 [task,p]=preview_config(id);
 validateattributes(trial,{'double'},{'scalar','integer','>=',1,'<=',p.runs});
@@ -23,6 +23,13 @@ clear guard
 if n==0;return;end
 X=X(1:n,:); F=F(1:n,:);
 if any(abs(X)>1,'all') || any(F<0 | F>=1e30,'all'); reason='out of bounds or penalty';return;end
+if nargin==4
+    R=read_record(record);
+    verify_record(R,task,p,trial,char(R.Algorithm));
+    if ~isequal(R.Final(:,2:end),F) || ~isequal(R.SolutionDigest,keyRows(X,F))
+        reason='does not match submitted record';return
+    end
+end
 % Setup failures are fatal, never counted as a team's zero.
 fresh=EvoTask(id);
 checked=fresh.Evaluation(X);
